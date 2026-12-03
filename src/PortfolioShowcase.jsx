@@ -4,7 +4,7 @@ import { CoffeeMiniSite, StayMiniSite, Pack3DMiniSite } from './MiniSiteCards';
 
 export default function PortfolioShowcase({ lang = 'it' }) {
   const [filter, setFilter] = useState('all');
-  const metaLiveUrl = ['https://', 'metadrive-rent', '.vercel.app'].join('');
+  const metaLiveUrl = ['https://', 'metadrivepescara', '.com'].join('');
   const showLive = filter === 'all' || filter === 'live';
   const showInteractive = filter === 'all' || filter === 'interactive';
 
@@ -43,7 +43,7 @@ export default function PortfolioShowcase({ lang = 'it' }) {
                 <div className="rounded-2xl bg-[#0D152B] border border-white/10 overflow-hidden">
                   <div className="px-3.5 py-2 bg-white/[0.03] border-b border-white/10 flex items-center justify-between">
                     <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-rose-400/80" /><span className="w-2 h-2 rounded-full bg-amber-400/80" /><span className="w-2 h-2 rounded-full bg-emerald-400/80" /></div>
-                    <span className="text-[10px] font-bold text-sky-300">metadrive-rent.vercel.app</span>
+                    <span className="text-[10px] font-bold text-sky-300">metadrivepescara.com</span>
                     <span className="text-[9px] font-black text-emerald-300">HTTPS</span>
                   </div>
                   <div className="p-3.5 flex items-center justify-between text-xs"><span className="text-slate-300 font-semibold">5 Lingue • 8 Categorie • 4 Hub GPS</span><span className="text-[#00F5D4] font-black">Produzione</span></div>
