@@ -32,7 +32,7 @@ export default function App() {
           <a href="#" className="group inline-flex items-center gap-4 sm:gap-5 select-none">
             <div className="relative flex items-center justify-center">
               <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-[#00F5D4]/30 via-[#00BBF9]/25 to-[#8B5CF6]/35 blur-xl opacity-85 group-hover:opacity-100 transition-opacity" />
-              <svg width="68" height="68" viewBox="0 0 80 80" fill="none" className="relative led-glow-aqua">
+              <svg width="88" height="88" viewBox="6 8 68 64" className="w-[74px] h-[74px] sm:w-[88px] sm:h-[88px] relative led-glow-aqua" fill="none" className="relative led-glow-aqua">
                 <defs>
                   <linearGradient id="spaceGrad" x1="8" y1="10" x2="72" y2="70" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stopColor="#00F5D4" />
