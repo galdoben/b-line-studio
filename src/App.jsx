@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MessageCircle, PhoneCall, ArrowUpRight, Sparkles, Cpu, Layers, Zap, Mail, MapPin, CheckCircle2 } from 'lucide-react';
 import { COPY, PHONE_E164, PHONE_DISPLAY, EMAIL_ADDR } from './blineData';
 import { LiveStatusBar, BeforeAfterLab } from './ShowcaseCompare';
@@ -10,7 +10,31 @@ export default function App() {
   const [name, setName] = useState('');
   const [brief, setBrief] = useState('');
   const [spot, setSpot] = useState({ x: 500, y: 260 });
+  const [activeSec, setActiveSec] = useState('studio');
   const t = COPY[lang] || COPY.it;
+  useEffect(() => {
+    const ids = ['studio', 'servizi', 'progetti', 'contatti'];
+    const onScroll = () => {
+      const y = window.scrollY + 220;
+      for (let i = ids.length - 1; i >= 0; i--) {
+        const el = document.getElementById(ids[i]);
+        if (el && el.offsetTop <= y) {
+          setActiveSec(ids[i]);
+          break;
+        }
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const navItems = [
+    { id: 'studio', href: '#studio', label: lang === 'en' ? 'Studio' : lang === 'es' ? 'Estudio' : 'Studio', Icon: Sparkles },
+    { id: 'servizi', href: '#servizi', label: lang === 'en' ? 'Services' : lang === 'es' ? 'Servicios' : 'Servizi', Icon: Layers },
+    { id: 'progetti', href: '#progetti', label: lang === 'en' ? 'Projects' : lang === 'es' ? 'Proyectos' : 'Progetti', Icon: Cpu },
+    { id: 'contatti', href: '#contatti', label: lang === 'en' ? 'Contact' : lang === 'es' ? 'Contacto' : 'Contatti', Icon: MessageCircle }
+  ];
+
   const activeNode = t.nodes[nodeIdx] || t.nodes[0];
   const makeWa = (text) => {
     const num = '393925705204';
@@ -31,10 +55,7 @@ export default function App() {
   return (
     <div onMouseMove={(e) => setSpot({ x: e.clientX, y: e.clientY })} className="min-h-screen bg-[#05070D] text-slate-100 bg-cyber-grid relative overflow-x-hidden">
       <div style={{ background: `radial-gradient(520px circle at ${spot.x}px ${spot.y}px, rgba(0,245,212,0.12), rgba(139,92,246,0.06) 45%, transparent 75%)` }} className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300" />
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-40 -left-32 w-[480px] h-[480px] rounded-full bg-[#8B5CF6]/20 blur-[130px]" />
-        <div className="absolute top-1/3 -right-32 w-[460px] h-[460px] rounded-full bg-[#00F5D4]/15 blur-[130px]" />
-      </div>
+
       <header className="sticky top-0 z-40 backdrop-blur-2xl bg-[#05070D]/85 border-b border-white/10 shadow-[0_12px_45px_rgba(0,0,0,0.75)]">
         <div className="max-w-6xl mx-auto px-3.5 sm:px-5 py-3.5 sm:py-5 flex items-center justify-between gap-2 sm:gap-4">
           <a href="#" className="group inline-flex items-center gap-2.5 sm:gap-5 select-none min-w-0">
@@ -97,25 +118,51 @@ export default function App() {
           </div>
         </div>
         <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#00F5D4]/60 to-transparent" />
-        <nav aria-label="Navigazione rapida" className="bg-[#05070D]/90 border-b border-white/10">
-          <div className="max-w-6xl mx-auto px-3.5 sm:px-5 py-2 flex items-center justify-between sm:justify-start gap-2 sm:gap-3 overflow-x-auto">
-            {[
-              ['#studio', lang === 'en' ? 'Studio & Flow' : lang === 'es' ? 'Estudio' : 'Studio & Flusso'],
-              ['#servizi', lang === 'en' ? 'Services' : lang === 'es' ? 'Servicios' : 'Servizi'],
-              ['#progetti', lang === 'en' ? '5 Projects' : lang === 'es' ? '5 Proyectos' : '5 Progetti'],
-              ['#contatti', lang === 'en' ? 'Contact' : lang === 'es' ? 'Contacto' : 'Contatti']
-            ].map(([href, label]) => (
-              <a
-                key={href}
-                href={href}
-                className="px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-[#00F5D4]/15 border border-white/10 hover:border-[#00F5D4]/60 text-[11px] font-extrabold text-slate-200 hover:text-[#00F5D4] whitespace-nowrap transition-all"
-              >
-                {label}
-              </a>
-            ))}
+        <nav aria-label="Navigazione rapida mobile" className="lg:hidden bg-[#05070D]/95 backdrop-blur-xl border-b border-white/10">
+          <div className="max-w-6xl mx-auto px-3.5 py-2 flex items-center justify-between gap-1.5">
+            {navItems.map(({ id, href, label, Icon }) => {
+              const isAct = activeSec === id;
+              return (
+                <a
+                  key={id}
+                  href={href}
+                  onClick={() => setActiveSec(id)}
+                  className={`flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-full text-[11px] font-extrabold transition-all ${
+                    isAct
+                      ? 'bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] text-slate-950 shadow-[0_0_16px_rgba(0,245,212,0.4)]'
+                      : 'bg-white/[0.04] text-slate-300 border border-white/10 hover:text-white'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{label}</span>
+                </a>
+              );
+            })}
           </div>
         </nav>
       </header>
+
+      {/* MENU LATERALE FLUTTUANTE SOLO SU DESKTOP/PC */}
+      <aside aria-label="Navigazione rapida desktop" className="hidden lg:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-2.5 p-2 rounded-3xl bg-[#080D1B]/90 backdrop-blur-xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.75)]">
+        {navItems.map(({ id, href, label, Icon }) => {
+          const isAct = activeSec === id;
+          return (
+            <a
+              key={id}
+              href={href}
+              onClick={() => setActiveSec(id)}
+              className={`group flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all ${
+                isAct
+                  ? 'bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] text-slate-950 shadow-[0_0_20px_rgba(0,245,212,0.45)]'
+                  : 'text-slate-300 hover:text-white hover:bg-white/10'
+              }`}
+            >
+              <Icon className={`w-4 h-4 shrink-0 ${isAct ? 'text-slate-950' : 'text-[#00F5D4]'}`} />
+              <span>{label}</span>
+            </a>
+          );
+        })}
+      </aside>
       <main className="relative z-10 max-w-6xl mx-auto px-5 pt-10 pb-20 space-y-16">
         <section id="studio" className="scroll-mt-32 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-6">
@@ -177,13 +224,23 @@ export default function App() {
             {t.services.map((srv, idx) => {
               const Icon = [Sparkles, Layers, Cpu, Zap][idx % 4];
               return (
-                <div key={srv.title} className="led-card-glow rounded-3xl border border-white/10 hover:border-[#00F5D4]/70 hover:-translate-y-1 transition-all duration-300 bg-[#080D1B]/90 p-6 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#00F5D4]/20 to-[#8B5CF6]/20 border border-[#00F5D4]/30 flex items-center justify-center"><Icon className="w-5 h-5 text-[#00F5D4]" /></div>
-                    <span className="text-[10px] font-black tracking-widest px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#00BBF9]">{srv.tag}</span>
+                <div key={srv.title} className="service-card-pro rounded-3xl p-6 flex flex-col justify-between gap-4">
+                  <div className="space-y-3 relative z-10">
+                    <div className="flex items-center justify-between">
+                      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#00F5D4]/25 to-[#8B5CF6]/25 border border-[#00F5D4]/40 shadow-[0_0_20px_rgba(0,245,212,0.2)] flex items-center justify-center"><Icon className="w-5 h-5 text-[#00F5D4]" /></div>
+                      <span className="text-[10px] font-black tracking-widest px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[#00BBF9]">{srv.tag}</span>
+                    </div>
+                    <h3 className="text-lg font-black text-white">{srv.title}</h3>
+                    <p className="text-sm text-slate-300 leading-relaxed">{srv.desc}</p>
                   </div>
-                  <h3 className="text-lg font-black text-white">{srv.title}</h3>
-                  <p className="text-sm text-slate-300 leading-relaxed">{srv.desc}</p>
+                  <a
+                    href="#contatti"
+                    onClick={() => setBrief(`Richiesta informazioni per: ${srv.title}`)}
+                    className="relative z-10 inline-flex items-center justify-between pt-3 border-t border-white/10 text-xs font-extrabold text-[#00F5D4] hover:text-white transition-colors"
+                  >
+                    <span>Richiedi questo servizio</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
                 </div>
               );
             })}

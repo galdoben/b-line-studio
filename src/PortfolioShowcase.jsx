@@ -16,12 +16,12 @@ export default function PortfolioShowcase({ lang = 'it' }) {
             {lang === 'en' ? 'Selected Engineering & UI' : lang === 'es' ? 'Ingeniería y UI Seleccionada' : 'Progetti Selezionati & Prototipi'}
           </span>
           <h2 className="text-2xl sm:text-4xl font-black text-white mt-1">
-            {lang === 'en' ? '5 Real Systems & Interactive Concepts' : lang === 'es' ? '5 Sistemas Reales y Conceptos Interactivos' : '5 Piattaforme & Mini-App Interattive'}
+            {lang === 'en' ? 'Real Systems & Interactive Concepts' : lang === 'es' ? 'Sistemas Reales y Conceptos Interactivos' : 'Piattaforme & Mini-App Interattive'}
           </h2>
         </div>
 
         <div className="inline-flex items-center bg-white/5 border border-white/15 rounded-full p-1 text-[11px] font-black self-start">
-          {[['all', 'Tutti (5)'], ['live', 'Live & Gestionali'], ['interactive', 'Interactive & 3D']].map(([id, label]) => (
+          {[['all', 'Tutti'], ['live', 'Live & Gestionali'], ['interactive', 'Interactive & 3D']].map(([id, label]) => (
             <button key={id} type="button" onClick={() => setFilter(id)} className={`px-3 py-1.5 rounded-full cursor-pointer transition-all ${filter === id ? 'bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] text-slate-950' : 'text-slate-300 hover:text-white'}`}>{label}</button>
           ))}
         </div>
