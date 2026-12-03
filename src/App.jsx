@@ -27,35 +27,61 @@ export default function App() {
         <div className="absolute -top-40 -left-32 w-[480px] h-[480px] rounded-full bg-[#8B5CF6]/20 blur-[130px]" />
         <div className="absolute top-1/3 -right-32 w-[460px] h-[460px] rounded-full bg-[#00F5D4]/15 blur-[130px]" />
       </div>
-      <header className="sticky top-0 z-40 backdrop-blur-xl bg-[#05070D]/80 border-b border-white/10">
-        <div className="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-3">
-            <svg width="38" height="38" viewBox="0 0 44 44" fill="none" className="led-glow-aqua">
-              <rect x="2" y="2" width="40" height="40" rx="11" stroke="#00F5D4" strokeWidth="2" fill="#070B16" />
-              <path d="M13 11H24C27.5 11 29.5 13 29.5 15.8C29.5 18 28 19.6 25.8 20.2C28.6 20.8 30.5 22.7 30.5 25.5C30.5 29 27.8 31.5 23.8 31.5H13V11Z" stroke="#00F5D4" strokeWidth="2.4" strokeLinejoin="round" />
-              <line x1="13" y1="20.5" x2="26" y2="20.5" stroke="#8B5CF6" strokeWidth="2.2" />
-              <circle cx="13" cy="11" r="2.3" fill="#00F5D4" /><circle cx="13" cy="20.5" r="2.3" fill="#00BBF9" />
-              <circle cx="13" cy="31.5" r="2.3" fill="#8B5CF6" /><circle cx="30.5" cy="25.5" r="2.3" fill="#00F5D4" />
-            </svg>
-            <div>
-              <div className="text-xl font-black tracking-tight text-white">B <span className="bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] bg-clip-text text-transparent">LINE</span></div>
-              <div className="text-[9px] font-bold tracking-[0.22em] text-[#00F5D4]/80 uppercase">Benedetta Galdo</div>
+      <header className="sticky top-0 z-40 backdrop-blur-2xl bg-[#05070D]/85 border-b border-white/10 shadow-[0_8px_40px_rgba(0,0,0,0.65)]">
+        <div className="max-w-6xl mx-auto px-5 py-4 sm:py-5 flex items-center justify-between gap-4">
+          <a href="#" className="group inline-flex items-center gap-3.5 sm:gap-4 select-none">
+            <div className="relative">
+              <div className="absolute -inset-1.5 rounded-2xl bg-gradient-to-tr from-[#00F5D4]/40 via-[#00BBF9]/30 to-[#8B5CF6]/45 blur-md opacity-80 group-hover:opacity-100 transition-opacity" />
+              <svg width="54" height="54" viewBox="0 0 60 60" fill="none" className="relative led-glow-aqua">
+                <defs>
+                  <linearGradient id="blineGrad" x1="6" y1="6" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#00F5D4" />
+                    <stop offset="50%" stopColor="#00BBF9" />
+                    <stop offset="100%" stopColor="#8B5CF6" />
+                  </linearGradient>
+                </defs>
+                <polygon points="30,3 53,16 53,44 30,57 7,44 7,16" fill="#060A15" stroke="url(#blineGrad)" strokeWidth="2.2" />
+                <polygon points="30,8 48,18.5 48,41.5 30,52 12,41.5 12,18.5" fill="none" stroke="rgba(0,245,212,0.22)" strokeWidth="1" strokeDasharray="3 3" />
+                <path d="M21 17H33.5C37.5 17 40 19.2 40 22.4C40 25 38.2 26.9 35.6 27.6C38.9 28.3 41 30.6 41 33.8C41 37.8 37.8 40.5 33 40.5H21V17Z" stroke="url(#blineGrad)" strokeWidth="3" strokeLinejoin="round" />
+                <path d="M21 17H33.5C37.5 17 40 19.2 40 22.4C40 25 38.2 26.9 35.6 27.6C38.9 28.3 41 30.6 41 33.8C41 37.8 37.8 40.5 33 40.5H21V17Z" stroke="#FFFFFF" strokeWidth="1.4" strokeLinejoin="round" className="led-flow-line-fast" />
+                <line x1="21" y1="28" x2="36" y2="28" stroke="#00F5D4" strokeWidth="2.4" />
+                <circle cx="21" cy="17" r="2.8" fill="#00F5D4" />
+                <circle cx="21" cy="28" r="2.8" fill="#00BBF9" />
+                <circle cx="21" cy="40.5" r="2.8" fill="#8B5CF6" />
+                <circle cx="40" cy="22.4" r="2.4" fill="#00F5D4" />
+                <circle cx="41" cy="33.8" r="2.6" fill="#8B5CF6" />
+              </svg>
             </div>
-          </div>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <div className="flex items-center bg-white/5 border border-white/10 rounded-full p-1 text-[11px] font-black">
+            <div>
+              <div className="text-2xl sm:text-3xl font-black tracking-tight text-white flex items-center gap-2 leading-none">
+                <span>B</span>
+                <span className="bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] bg-clip-text text-transparent">LINE</span>
+                <span className="hidden sm:inline-block text-[9px] font-black tracking-[0.2em] px-2 py-0.5 rounded-md bg-[#00F5D4]/15 border border-[#00F5D4]/40 text-[#00F5D4] uppercase align-middle">
+                  STUDIO
+                </span>
+              </div>
+              <div className="text-[10px] sm:text-[11px] font-extrabold tracking-[0.24em] text-slate-300 uppercase mt-1.5 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00F5D4]" />
+                <span>Benedetta Galdo</span>
+              </div>
+            </div>
+          </a>
+
+          <div className="flex items-center gap-2.5 sm:gap-3.5">
+            <div className="flex items-center bg-white/5 border border-white/15 rounded-full p-1 text-xs font-black">
               {['it', 'en', 'es'].map((c) => (
-                <button key={c} type="button" onClick={() => setLang(c)} className={'px-2.5 py-1 rounded-full uppercase cursor-pointer ' + (lang === c ? 'bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] text-slate-950' : 'text-slate-400 hover:text-white')}>{c}</button>
+                <button key={c} type="button" onClick={() => setLang(c)} className={'px-3 py-1.5 rounded-full uppercase cursor-pointer transition-all ' + (lang === c ? 'bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] text-slate-950 shadow-[0_0_15px_rgba(0,245,212,0.5)]' : 'text-slate-400 hover:text-white')}>{c}</button>
               ))}
             </div>
-            <a href={'tel:' + PHONE_E164} className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#8B5CF6]/50 bg-[#8B5CF6]/15 text-xs font-extrabold text-white">
-              <PhoneCall className="w-3.5 h-3.5 text-[#00F5D4]" /><span>{t.call}</span>
+            <a href={'tel:' + PHONE_E164} className="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#8B5CF6]/60 bg-[#8B5CF6]/15 hover:bg-[#8B5CF6]/30 text-xs font-extrabold text-white transition-all">
+              <PhoneCall className="w-4 h-4 text-[#00F5D4]" /><span>{t.call}</span>
             </a>
-            <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] text-slate-950 text-xs font-black shadow-[0_0_20px_rgba(0,245,212,0.45)]">
-              <MessageCircle className="w-3.5 h-3.5" /><span>WhatsApp</span>
+            <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] text-slate-950 text-xs font-black shadow-[0_0_25px_rgba(0,245,212,0.5)] hover:scale-[1.03] transition-transform">
+              <MessageCircle className="w-4 h-4" /><span>WhatsApp</span>
             </a>
           </div>
         </div>
+        <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#00F5D4]/60 to-transparent" />
       </header>
       <main className="relative z-10 max-w-6xl mx-auto px-5 pt-14 pb-24 space-y-24">
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
