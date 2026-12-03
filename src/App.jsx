@@ -97,9 +97,27 @@ export default function App() {
           </div>
         </div>
         <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#00F5D4]/60 to-transparent" />
+        <nav aria-label="Navigazione rapida" className="bg-[#05070D]/90 border-b border-white/10">
+          <div className="max-w-6xl mx-auto px-3.5 sm:px-5 py-2 flex items-center justify-between sm:justify-start gap-2 sm:gap-3 overflow-x-auto">
+            {[
+              ['#studio', lang === 'en' ? 'Studio & Flow' : lang === 'es' ? 'Estudio' : 'Studio & Flusso'],
+              ['#servizi', lang === 'en' ? 'Services' : lang === 'es' ? 'Servicios' : 'Servizi'],
+              ['#progetti', lang === 'en' ? '5 Projects' : lang === 'es' ? '5 Proyectos' : '5 Progetti'],
+              ['#contatti', lang === 'en' ? 'Contact' : lang === 'es' ? 'Contacto' : 'Contatti']
+            ].map(([href, label]) => (
+              <a
+                key={href}
+                href={href}
+                className="px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-[#00F5D4]/15 border border-white/10 hover:border-[#00F5D4]/60 text-[11px] font-extrabold text-slate-200 hover:text-[#00F5D4] whitespace-nowrap transition-all"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+        </nav>
       </header>
-      <main className="relative z-10 max-w-6xl mx-auto px-5 pt-14 pb-24 space-y-24">
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <main className="relative z-10 max-w-6xl mx-auto px-5 pt-10 pb-20 space-y-16">
+        <section id="studio" className="scroll-mt-32 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-6">
             <LiveStatusBar lang={lang} />
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#00F5D4]/30 bg-[#00F5D4]/10 text-[#00F5D4] text-[11px] font-black tracking-widest uppercase">
@@ -150,7 +168,7 @@ export default function App() {
         </section>
         <BeforeAfterLab lang={lang} />
 
-        <section className="space-y-8">
+        <section id="servizi" className="scroll-mt-32 space-y-8">
           <div>
             <span className="text-[11px] font-black tracking-[0.2em] text-[#00F5D4] uppercase">{t.srvTag}</span>
             <h2 className="text-2xl sm:text-4xl font-black text-white mt-1">{t.srvTitle}</h2>
@@ -173,7 +191,7 @@ export default function App() {
         </section>
         <PortfolioShowcase lang={lang} />
 
-        <section className="rounded-3xl border border-[#00F5D4]/35 bg-gradient-to-br from-[#091122] via-[#0B0D1D] to-[#130A26] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <section id="contatti" className="scroll-mt-32 rounded-3xl border border-[#00F5D4]/35 bg-gradient-to-br from-[#091122] via-[#0B0D1D] to-[#130A26] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-4">
             <span className="text-[11px] font-black tracking-[0.2em] text-[#00F5D4] uppercase">{t.contactTag}</span>
             <h2 className="text-2xl sm:text-4xl font-black text-white">{t.contactTitle}</h2>
