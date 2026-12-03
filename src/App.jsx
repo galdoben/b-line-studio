@@ -27,42 +27,49 @@ export default function App() {
         <div className="absolute -top-40 -left-32 w-[480px] h-[480px] rounded-full bg-[#8B5CF6]/20 blur-[130px]" />
         <div className="absolute top-1/3 -right-32 w-[460px] h-[460px] rounded-full bg-[#00F5D4]/15 blur-[130px]" />
       </div>
-      <header className="sticky top-0 z-40 backdrop-blur-2xl bg-[#05070D]/85 border-b border-white/10 shadow-[0_8px_40px_rgba(0,0,0,0.65)]">
-        <div className="max-w-6xl mx-auto px-5 py-4 sm:py-5 flex items-center justify-between gap-4">
-          <a href="#" className="group inline-flex items-center gap-3.5 sm:gap-4 select-none">
-            <div className="relative">
-              <div className="absolute -inset-1.5 rounded-2xl bg-gradient-to-tr from-[#00F5D4]/40 via-[#00BBF9]/30 to-[#8B5CF6]/45 blur-md opacity-80 group-hover:opacity-100 transition-opacity" />
-              <svg width="54" height="54" viewBox="0 0 60 60" fill="none" className="relative led-glow-aqua">
+      <header className="sticky top-0 z-40 backdrop-blur-2xl bg-[#05070D]/85 border-b border-white/10 shadow-[0_12px_45px_rgba(0,0,0,0.75)]">
+        <div className="max-w-6xl mx-auto px-5 py-5 sm:py-6 flex items-center justify-between gap-4">
+          <a href="#" className="group inline-flex items-center gap-4 sm:gap-5 select-none">
+            <div className="relative flex items-center justify-center">
+              <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-[#00F5D4]/30 via-[#00BBF9]/25 to-[#8B5CF6]/35 blur-xl opacity-85 group-hover:opacity-100 transition-opacity" />
+              <svg width="68" height="68" viewBox="0 0 80 80" fill="none" className="relative led-glow-aqua">
                 <defs>
-                  <linearGradient id="blineGrad" x1="6" y1="6" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="spaceGrad" x1="8" y1="10" x2="72" y2="70" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stopColor="#00F5D4" />
                     <stop offset="50%" stopColor="#00BBF9" />
                     <stop offset="100%" stopColor="#8B5CF6" />
                   </linearGradient>
                 </defs>
-                <polygon points="30,3 53,16 53,44 30,57 7,44 7,16" fill="#060A15" stroke="url(#blineGrad)" strokeWidth="2.2" />
-                <polygon points="30,8 48,18.5 48,41.5 30,52 12,41.5 12,18.5" fill="none" stroke="rgba(0,245,212,0.22)" strokeWidth="1" strokeDasharray="3 3" />
-                <path d="M21 17H33.5C37.5 17 40 19.2 40 22.4C40 25 38.2 26.9 35.6 27.6C38.9 28.3 41 30.6 41 33.8C41 37.8 37.8 40.5 33 40.5H21V17Z" stroke="url(#blineGrad)" strokeWidth="3" strokeLinejoin="round" />
-                <path d="M21 17H33.5C37.5 17 40 19.2 40 22.4C40 25 38.2 26.9 35.6 27.6C38.9 28.3 41 30.6 41 33.8C41 37.8 37.8 40.5 33 40.5H21V17Z" stroke="#FFFFFF" strokeWidth="1.4" strokeLinejoin="round" className="led-flow-line-fast" />
-                <line x1="21" y1="28" x2="36" y2="28" stroke="#00F5D4" strokeWidth="2.4" />
-                <circle cx="21" cy="17" r="2.8" fill="#00F5D4" />
-                <circle cx="21" cy="28" r="2.8" fill="#00BBF9" />
-                <circle cx="21" cy="40.5" r="2.8" fill="#8B5CF6" />
-                <circle cx="40" cy="22.4" r="2.4" fill="#00F5D4" />
-                <circle cx="41" cy="33.8" r="2.6" fill="#8B5CF6" />
+                {/* Orbita spaziale inclinata */}
+                <ellipse cx="40" cy="40" rx="34" ry="15" transform="rotate(-24 40 40)" stroke="url(#spaceGrad)" strokeWidth="1.4" strokeOpacity="0.45" />
+                <ellipse cx="40" cy="40" rx="34" ry="15" transform="rotate(-24 40 40)" stroke="#00F5D4" strokeWidth="2" className="led-flow-line-fast" />
+                {/* Doppio tracciato aperto B fluente */}
+                <path d="M24 16V64" stroke="url(#spaceGrad)" strokeWidth="3.2" strokeLinecap="round" />
+                <path d="M18 22V58" stroke="#00F5D4" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.55" />
+                <path d="M24 18H44C52.5 18 57 22 57 28C57 33 53.5 36.5 48 38C55 39.5 59 43.5 59 49.5C59 56.5 53.5 61 44 61H24" stroke="url(#spaceGrad)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M24 18H44C52.5 18 57 22 57 28C57 33 53.5 36.5 48 38C55 39.5 59 43.5 59 49.5C59 56.5 53.5 61 44 61H24" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="led-flow-line-fast" />
+                <path d="M24 38.5H47" stroke="#00F5D4" strokeWidth="2.4" strokeLinecap="round" />
+                {/* Nodi orbitali */}
+                <circle cx="71" cy="26" r="3" fill="#00F5D4" />
+                <circle cx="9" cy="54" r="2.6" fill="#8B5CF6" />
+                <circle cx="24" cy="18" r="2.8" fill="#00F5D4" />
+                <circle cx="24" cy="61" r="2.8" fill="#8B5CF6" />
               </svg>
             </div>
-            <div>
-              <div className="text-2xl sm:text-3xl font-black tracking-tight text-white flex items-center gap-2 leading-none">
-                <span>B</span>
-                <span className="bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] bg-clip-text text-transparent">LINE</span>
-                <span className="hidden sm:inline-block text-[9px] font-black tracking-[0.2em] px-2 py-0.5 rounded-md bg-[#00F5D4]/15 border border-[#00F5D4]/40 text-[#00F5D4] uppercase align-middle">
-                  STUDIO
-                </span>
+
+            <div className="flex items-center gap-4">
+              <div>
+                <div className="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-white flex items-center gap-2 leading-none">
+                  <span>B</span>
+                  <span className="bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] bg-clip-text text-transparent">LINE</span>
+                </div>
+                <div className="text-[10px] sm:text-[11px] font-extrabold tracking-[0.26em] text-[#00F5D4] uppercase mt-2">
+                  Benedetta Galdo
+                </div>
               </div>
-              <div className="text-[10px] sm:text-[11px] font-extrabold tracking-[0.24em] text-slate-300 uppercase mt-1.5 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00F5D4]" />
-                <span>Benedetta Galdo</span>
+              <div className="hidden lg:block h-9 w-[1px] bg-gradient-to-b from-transparent via-white/25 to-transparent" />
+              <div className="hidden lg:block text-[10px] font-bold tracking-[0.18em] text-slate-400 uppercase leading-relaxed">
+                Creative Web<br />&amp; Systems Studio
               </div>
             </div>
           </a>
