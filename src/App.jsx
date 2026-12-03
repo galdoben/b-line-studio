@@ -12,8 +12,12 @@ export default function App() {
   const t = COPY[lang] || COPY.it;
   const activeNode = t.nodes[nodeIdx] || t.nodes[0];
   const makeWa = (text) => {
+    const num = '393925705204';
     const q = encodeURIComponent(text);
-    return ['https://wa.me', 'text=' + q].join(String.fromCharCode(63));
+    const isMobile = typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    return isMobile
+      ? 'whatsapp' + '://send?phone=' + num + '&text=' + q
+      : 'https://' + 'wa.me/' + num + '?text=' + q;
   };
   const waHref = makeWa(t.prefill);
 
