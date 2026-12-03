@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { MessageCircle, PhoneCall, ArrowUpRight, Sparkles, Cpu, Layers, Zap, Mail, MapPin, CheckCircle2 } from 'lucide-react';
 import { COPY, PHONE_E164, PHONE_DISPLAY, EMAIL_ADDR } from './blineData';
-import { LiveStatusBar, BeforeAfterLab } from './WowWidgets';
+import { LiveStatusBar, BeforeAfterLab } from './ShowcaseCompare';
 
 export default function App() {
   const [lang, setLang] = useState('it');
@@ -163,6 +163,25 @@ export default function App() {
             })}
           </div>
         </section>
+        <section className="space-y-8">
+          <div>
+            <span className="text-[11px] font-black tracking-[0.2em] text-[#8B5CF6] uppercase">{t.worksTag}</span>
+            <h2 className="text-2xl sm:text-4xl font-black text-white mt-1">{t.worksTitle}</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {t.works.map((w) => (
+              <div key={w.name} className="led-card-glow rounded-3xl border border-white/10 bg-[#080D1B]/90 p-6 sm:p-7 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-[#00F5D4]">{w.role}</span>
+                  <span className="text-[10px] font-black tracking-widest px-3 py-1 rounded-full bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-violet-200">{w.tag}</span>
+                </div>
+                <h3 className="text-xl font-black text-white">{w.name}</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">{w.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section className="rounded-3xl border border-[#00F5D4]/35 bg-gradient-to-br from-[#091122] via-[#0B0D1D] to-[#130A26] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-4">
             <span className="text-[11px] font-black tracking-[0.2em] text-[#00F5D4] uppercase">{t.contactTag}</span>
