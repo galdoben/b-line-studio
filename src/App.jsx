@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MessageCircle, PhoneCall, ArrowUpRight, Sparkles, Cpu, Layers, Zap, Mail, MapPin, CheckCircle2 } from 'lucide-react';
 import { COPY, PHONE_E164, PHONE_DISPLAY, EMAIL_ADDR } from './blineData';
 import { LiveStatusBar, BeforeAfterLab } from './ShowcaseCompare';
+import PortfolioShowcase from './PortfolioShowcase';
 
 export default function App() {
   const [lang, setLang] = useState('it');
@@ -39,7 +40,7 @@ export default function App() {
           <a href="#" className="group inline-flex items-center gap-2.5 sm:gap-5 select-none min-w-0">
             <div className="relative flex items-center justify-center">
               <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-[#00F5D4]/30 via-[#00BBF9]/25 to-[#8B5CF6]/35 blur-xl opacity-85 group-hover:opacity-100 transition-opacity" />
-              <svg width="88" height="88" viewBox="6 8 68 64" className="w-11 h-11 sm:w-[84px] sm:h-[84px] shrink-0 relative led-glow-aqua" fill="none" className="relative led-glow-aqua">
+              <svg width="88" height="88" viewBox="6 8 68 64" className="w-10 h-10 sm:w-[84px] sm:h-[84px] shrink-0 relative led-glow-aqua" fill="none">
                 <defs>
                   <linearGradient id="spaceGrad" x1="8" y1="10" x2="72" y2="70" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stopColor="#00F5D4" />
@@ -66,17 +67,17 @@ export default function App() {
 
             <div className="flex items-center gap-4">
               <div>
-                <div className="text-xl sm:text-4xl font-black tracking-[-0.03em] text-white flex items-center gap-2 leading-none">
+                <div className="text-2xl sm:text-4xl font-black tracking-[-0.03em] text-white flex items-center gap-1.5 sm:gap-2 leading-none">
                   <span>B</span>
                   <span className="bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] bg-clip-text text-transparent">LINE</span>
                 </div>
-                <div className="text-[10px] sm:text-[11px] font-extrabold tracking-[0.16em] sm:tracking-[0.26em] text-[#00F5D4] uppercase mt-1 sm:mt-2 truncate">
+                <div className="text-[9px] sm:text-xs font-extrabold tracking-[0.1em] sm:tracking-[0.24em] text-[#00F5D4] uppercase mt-1 sm:mt-2 whitespace-nowrap">
                   Benedetta Galdo
                 </div>
               </div>
               <div className="hidden lg:block h-9 w-[1px] bg-gradient-to-b from-transparent via-white/25 to-transparent" />
               <div className="hidden lg:block text-[10px] font-bold tracking-[0.18em] text-slate-400 uppercase leading-relaxed">
-                Creative Web<br />&amp; Systems Studio
+                Full Stack Web<br />&amp; Systems Studio
               </div>
             </div>
           </a>
@@ -170,24 +171,7 @@ export default function App() {
             })}
           </div>
         </section>
-        <section className="space-y-8">
-          <div>
-            <span className="text-[11px] font-black tracking-[0.2em] text-[#8B5CF6] uppercase">{t.worksTag}</span>
-            <h2 className="text-2xl sm:text-4xl font-black text-white mt-1">{t.worksTitle}</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {t.works.map((w) => (
-              <div key={w.name} className="led-card-glow rounded-3xl border border-white/10 bg-[#080D1B]/90 p-6 sm:p-7 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold text-[#00F5D4]">{w.role}</span>
-                  <span className="text-[10px] font-black tracking-widest px-3 py-1 rounded-full bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-violet-200">{w.tag}</span>
-                </div>
-                <h3 className="text-xl font-black text-white">{w.name}</h3>
-                <p className="text-sm text-slate-300 leading-relaxed">{w.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <PortfolioShowcase lang={lang} />
 
         <section className="rounded-3xl border border-[#00F5D4]/35 bg-gradient-to-br from-[#091122] via-[#0B0D1D] to-[#130A26] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-4">
@@ -206,16 +190,36 @@ export default function App() {
           <form onSubmit={sendWa} className="lg:col-span-6 rounded-2xl border border-white/10 bg-[#05070D]/80 p-5 space-y-3.5">
             <input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder={t.fName} className="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white outline-none" />
             <textarea rows="3" required value={brief} onChange={(e) => setBrief(e.target.value)} placeholder={t.fMsg} className="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white outline-none" />
-            <button type="submit" className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] text-slate-950 font-black text-sm cursor-pointer"><CheckCircle2 className="w-4 h-4" /><span>{t.fSend}</span></button>
+            <button type="submit" className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] hover:opacity-95 text-slate-950 font-black text-sm shadow-[0_10px_28px_rgba(0,245,212,0.28)] cursor-pointer transition-all"><MessageCircle className="w-4 h-4 shrink-0" /><span>{t.fSend}</span></button>
           </form>
         </section>
       </main>
-      <footer className="relative z-10 border-t border-white/10 bg-[#04060B] py-8 px-5 text-xs text-slate-400">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="font-bold text-slate-300"><span className="text-white font-black">B Line</span> — Benedetta Galdo • {t.footer}</div>
-          <div className="flex flex-wrap items-center gap-4">
-            <a href={'mailto:' + EMAIL_ADDR} className="hover:text-[#00F5D4]">{EMAIL_ADDR}</a>
-            <a href={'tel:' + PHONE_E164} className="hover:text-[#00F5D4]">{PHONE_DISPLAY}</a>
+      <footer className="relative z-10 border-t border-white/10 bg-[#04060B] py-12 px-5 text-xs text-slate-400">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10 text-center md:text-left">
+            <div>
+              <div className="text-base font-black tracking-wider text-white">B LINE <span className="text-[#00F5D4]">• Full Stack Studio</span></div>
+              <p className="text-xs text-slate-300 mt-2 leading-relaxed max-w-sm mx-auto md:mx-0">
+                Benedetta Galdo — Sviluppo Full Stack, Web App, Software Gestionali su misura e Automazioni ad alte prestazioni.
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#00F5D4] mb-2">Contatti &amp; Operatività</div>
+              <div className="text-slate-300">Spoltore • Pescara (PE) • Abruzzo &amp; Remoto</div>
+              <div><a href={'mailto:' + EMAIL_ADDR} className="text-slate-200 hover:text-[#00F5D4] font-semibold">{EMAIL_ADDR}</a></div>
+              <div><a href={'tel:' + PHONE_E164} className="text-white hover:text-[#00F5D4] font-bold">Tel / WhatsApp: {PHONE_DISPLAY}</a></div>
+            </div>
+            <div className="flex flex-col items-center md:items-end justify-between gap-3">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#8B5CF6]">Connessione Diretta</div>
+              <a href={waHref} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-[#00F5D4]/60 text-xs font-extrabold text-white transition-all">
+                <MessageCircle className="w-4 h-4 text-[#00F5D4]" />
+                <span>Avvia Chat su WhatsApp</span>
+              </a>
+            </div>
+          </div>
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 text-center">
+            <span>© {new Date().getFullYear()} B Line Studio — Benedetta Galdo</span>
+            <span>{t.footer}</span>
           </div>
         </div>
       </footer>
