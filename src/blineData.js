@@ -1,0 +1,85 @@
+export const PHONE_E164 = '+393925705204';
+export const PHONE_DISPLAY = '+39 392 570 5204';
+export const WA_NUMBER = '393925705204';
+export const EMAIL_ADDR = 'galdobenedetta@gmail.com';
+
+export const COPY = {
+  it: {
+    badge: 'SYSTEMS • WEB ARCHITECTURE • AUTOMATION',
+    t1: 'Linee nette.', t2: 'Flussi connessi.', t3: 'Impatto digitale.',
+    sub: 'Progetto siti web ad altissimo impatto visivo, piattaforme su misura e automazioni intelligenti. Design futuristico e codice pulito.',
+    wa: 'Scrivimi su WhatsApp', call: 'Chiama Ora',
+    prefill: 'Ciao Benedetta! Ho visitato B Line e vorrei parlare di un progetto digitale.',
+    flowTitle: 'Architettura dei Flussi B Line',
+    flowSub: 'Clicca sui nodi per esplorare il flusso digitale.',
+    nodes: [
+      { id: 'design', label: '01 • Design LED', metric: 'UI/UX Su Misura', desc: 'Interfacce memorabili e siti progettati per colpire nei primi 3 secondi.' },
+      { id: 'web', label: '02 • Web & App', metric: 'Velocità & Conversione', desc: 'Siti vetrina, booking engine e web app veloci su Mac, PC e smartphone.' },
+      { id: 'auto', label: '03 • Automazioni & AI', metric: '-80% Lavoro Manuale', desc: 'Flussi automatici tra moduli, email, WhatsApp e gestionali.' },
+      { id: 'scale', label: '04 • Cloud & Controllo', metric: '24/7 Attivo', desc: 'Sistemi sincronizzati in tempo reale, sicuri e pronti a crescere.' },
+    ],
+    srvTag: 'COSA PROGETTO', srvTitle: 'Soluzioni Digitali fuori dagli schemi',
+    services: [
+      { title: 'Siti Web & Landing Page ad Alto Impatto', desc: 'Design unico, animazioni fluide e struttura per trasformare i visitatori in clienti.', tag: 'WEB DESIGN' },
+      { title: 'Piattaforme & Gestionali Su Misura', desc: 'Applicazioni web costruite esattamente sul tuo modo di lavorare.', tag: 'CUSTOM WEB APP' },
+      { title: 'Automazioni, AI & Integrazioni', desc: 'Connetto canali di contatto, email, WhatsApp e database in automatico.', tag: 'SMART FLOWS' },
+      { title: 'Restyling Digitale & Brand Identity', desc: 'Trasformo presenze online datate in sistemi visivi coerenti e veloci.', tag: 'BRAND & UI' },
+    ],
+    contactTag: 'CONTATTO DIRETTO', contactTitle: 'Hai un’idea da far brillare?',
+    contactSub: 'Scrivimi su WhatsApp, chiamami direttamente o invia un messaggio da Pescara.',
+    fName: 'Il tuo Nome / Azienda', fMsg: 'Raccontami cosa vorresti realizzare...', fSend: 'Invia Richiesta su WhatsApp',
+    footer: 'Creative Web & Systems Studio • Pescara, Italia',
+  },
+  en: {
+    badge: 'SYSTEMS • WEB ARCHITECTURE • AUTOMATION',
+    t1: 'Sharp lines.', t2: 'Connected flows.', t3: 'Digital impact.',
+    sub: 'I design high-impact websites, custom web platforms, and intelligent automations. Futuristic visual design and clean engineering.',
+    wa: 'Chat on WhatsApp', call: 'Call Now',
+    prefill: 'Hi Benedetta! I visited B Line and would love to discuss a digital project.',
+    flowTitle: 'B Line Flow Architecture',
+    flowSub: 'Click the nodes to explore the digital flow.',
+    nodes: [
+      { id: 'design', label: '01 • LED Design', metric: 'Bespoke UI/UX', desc: 'Memorable interfaces and websites crafted to stand out in 3 seconds.' },
+      { id: 'web', label: '02 • Web & Apps', metric: 'Speed & Conversion', desc: 'Showcase sites, booking engines, and fast web apps across all devices.' },
+      { id: 'auto', label: '03 • Automation & AI', metric: '-80% Manual Work', desc: 'Automated flows linking forms, email, WhatsApp, and back-office tools.' },
+      { id: 'scale', label: '04 • Cloud & Control', metric: '24/7 Live', desc: 'Real-time synchronized cloud systems built to scale.' },
+    ],
+    srvTag: 'WHAT I BUILD', srvTitle: 'Digital Solutions Beyond Templates',
+    services: [
+      { title: 'High-Impact Websites & Landing Pages', desc: 'Distinctive aesthetics and smooth motion built to turn visitors into leads.', tag: 'WEB DESIGN' },
+      { title: 'Custom Web Platforms & Dashboards', desc: 'Web applications tailored around your real operational workflows.', tag: 'CUSTOM WEB APP' },
+      { title: 'Automation, AI & Integrations', desc: 'Connecting contact channels, email, WhatsApp, and databases seamlessly.', tag: 'SMART FLOWS' },
+      { title: 'Digital Restyling & Brand Identity', desc: 'Upgrading outdated websites into sharp, fast digital experiences.', tag: 'BRAND & UI' },
+    ],
+    contactTag: 'DIRECT CONTACT', contactTitle: 'Ready to launch a standout project?',
+    contactSub: 'Message me on WhatsApp, call directly, or send a quick brief from Pescara.',
+    fName: 'Your Name / Company', fMsg: 'Tell me about your project...', fSend: 'Send Brief via WhatsApp',
+    footer: 'Creative Web & Systems Studio • Pescara, Italy',
+  },
+  es: {
+    badge: 'SISTEMAS • ARQUITECTURA WEB • AUTOMATIZACIÓN',
+    t1: 'Líneas puras.', t2: 'Flujos conectados.', t3: 'Impacto digital.',
+    sub: 'Diseño sitios web de alto impacto visual, plataformas a medida y automatizaciones inteligentes. Estética futurista y código limpio.',
+    wa: 'Escribir por WhatsApp', call: 'Llamar Ahora',
+    prefill: '¡Hola Benedetta! Vi B Line y me gustaría hablar sobre un proyecto digital.',
+    flowTitle: 'Arquitectura de Flujos B Line',
+    flowSub: 'Haz clic en los nodos para explorar el flujo digital.',
+    nodes: [
+      { id: 'design', label: '01 • Diseño LED', metric: 'UI/UX a Medida', desc: 'Interfaces memorables y sitios web creados para destacar en 3 segundos.' },
+      { id: 'web', label: '02 • Web y Apps', metric: 'Velocidad y Conversión', desc: 'Sitios web, reservas y aplicaciones rápidas en Mac, PC y móvil.' },
+      { id: 'auto', label: '03 • Automatización e IA', metric: '-80% Trabajo Manual', desc: 'Flujos automáticos entre formularios, email, WhatsApp y gestión interna.' },
+      { id: 'scale', label: '04 • Cloud y Control', metric: '24/7 Activo', desc: 'Sistemas cloud sincronizados en tiempo real y listos para crecer.' },
+    ],
+    srvTag: 'LO QUE CREO', srvTitle: 'Soluciones Digitales fuera de lo común',
+    services: [
+      { title: 'Sitios Web y Landing Pages de Alto Impacto', desc: 'Diseño único y animaciones fluidas pensadas para convertir visitas en clientes.', tag: 'WEB DESIGN' },
+      { title: 'Plataformas y Sistemas a Medida', desc: 'Aplicaciones web adaptadas exactamente a tu forma de trabajar.', tag: 'CUSTOM WEB APP' },
+      { title: 'Automatizaciones, IA e Integraciones', desc: 'Conecto canales de contacto, email, WhatsApp y bases de datos en automático.', tag: 'SMART FLOWS' },
+      { title: 'Restyling Digital e Identidad Visual', desc: 'Transformo webs anticuadas en experiencias digitales rápidas y modernas.', tag: 'BRAND & UI' },
+    ],
+    contactTag: 'CONTACTO DIRECTO', contactTitle: '¿Tienes una idea para hacer brillar?',
+    contactSub: 'Escríbeme por WhatsApp, llámame directamente o envía un mensaje desde Pescara.',
+    fName: 'Tu Nombre / Empresa', fMsg: 'Cuéntame qué te gustaría crear...', fSend: 'Enviar Consulta por WhatsApp',
+    footer: 'Creative Web & Systems Studio • Pescara, Italia',
+  },
+};

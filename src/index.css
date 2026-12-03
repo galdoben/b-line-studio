@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@keyframes pulseFlow {
+  0% { stroke-dashoffset: 1200; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes scanBeam {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 0.9; }
+  100% { transform: translateY(420%); opacity: 0; }
+}
+
+@keyframes borderSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.led-flow-line-fast {
+  stroke-dasharray: 140 1060;
+  animation: pulseFlow 3.8s linear infinite;
+}
+
+.led-glow-aqua {
+  filter: drop-shadow(0 0 12px rgba(0, 245, 212, 0.75));
+}
+
+.led-scan-line {
+  animation: scanBeam 4.5s ease-in-out infinite;
+}
+
+.bg-cyber-grid {
+  background-size: 42px 42px;
+  background-image:
+    linear-gradient(to right, rgba(0, 245, 212, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+}
+
+.led-card-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.led-card-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(0, 245, 212, 0.45), rgba(0, 187, 249, 0.15), rgba(139, 92, 246, 0.5));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
