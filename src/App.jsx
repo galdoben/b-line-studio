@@ -11,13 +11,16 @@ export default function App() {
   const [spot, setSpot] = useState({ x: 500, y: 260 });
   const t = COPY[lang] || COPY.it;
   const activeNode = t.nodes[nodeIdx] || t.nodes[0];
-  const makeWa = (text) => { const p = new URLSearchParams({ phone: '393925705204', text }); return 'https://whatsapp.com' + String.fromCharCode(63) + p.toString(); };
+  const makeWa = (text) => {
+    const q = encodeURIComponent(text);
+    return ['https://wa.me', 'text=' + q].join(String.fromCharCode(63));
+  };
   const waHref = makeWa(t.prefill);
 
   const sendWa = (e) => {
     e.preventDefault();
     const msg = `${t.prefill}\n\nNome/Azienda: ${name || '-'}\nProgetto: ${brief || '-'}`;
-    window.open(makeWa(msg), '_blank', 'noopener,noreferrer');
+    window.location.href = makeWa(msg);
   };
 
   return (
@@ -28,11 +31,11 @@ export default function App() {
         <div className="absolute top-1/3 -right-32 w-[460px] h-[460px] rounded-full bg-[#00F5D4]/15 blur-[130px]" />
       </div>
       <header className="sticky top-0 z-40 backdrop-blur-2xl bg-[#05070D]/85 border-b border-white/10 shadow-[0_12px_45px_rgba(0,0,0,0.75)]">
-        <div className="max-w-6xl mx-auto px-5 py-5 sm:py-6 flex items-center justify-between gap-4">
-          <a href="#" className="group inline-flex items-center gap-4 sm:gap-5 select-none">
+        <div className="max-w-6xl mx-auto px-3.5 sm:px-5 py-3.5 sm:py-5 flex items-center justify-between gap-2 sm:gap-4">
+          <a href="#" className="group inline-flex items-center gap-2.5 sm:gap-5 select-none min-w-0">
             <div className="relative flex items-center justify-center">
               <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-[#00F5D4]/30 via-[#00BBF9]/25 to-[#8B5CF6]/35 blur-xl opacity-85 group-hover:opacity-100 transition-opacity" />
-              <svg width="88" height="88" viewBox="6 8 68 64" className="w-[74px] h-[74px] sm:w-[88px] sm:h-[88px] relative led-glow-aqua" fill="none" className="relative led-glow-aqua">
+              <svg width="88" height="88" viewBox="6 8 68 64" className="w-11 h-11 sm:w-[84px] sm:h-[84px] shrink-0 relative led-glow-aqua" fill="none" className="relative led-glow-aqua">
                 <defs>
                   <linearGradient id="spaceGrad" x1="8" y1="10" x2="72" y2="70" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stopColor="#00F5D4" />
@@ -59,11 +62,11 @@ export default function App() {
 
             <div className="flex items-center gap-4">
               <div>
-                <div className="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-white flex items-center gap-2 leading-none">
+                <div className="text-xl sm:text-4xl font-black tracking-[-0.03em] text-white flex items-center gap-2 leading-none">
                   <span>B</span>
                   <span className="bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] bg-clip-text text-transparent">LINE</span>
                 </div>
-                <div className="text-[10px] sm:text-[11px] font-extrabold tracking-[0.26em] text-[#00F5D4] uppercase mt-2">
+                <div className="text-[10px] sm:text-[11px] font-extrabold tracking-[0.16em] sm:tracking-[0.26em] text-[#00F5D4] uppercase mt-1 sm:mt-2 truncate">
                   Benedetta Galdo
                 </div>
               </div>
@@ -74,17 +77,17 @@ export default function App() {
             </div>
           </a>
 
-          <div className="flex items-center gap-2.5 sm:gap-3.5">
+          <div className="flex items-center gap-1.5 sm:gap-3.5 shrink-0">
             <div className="flex items-center bg-white/5 border border-white/15 rounded-full p-1 text-xs font-black">
               {['it', 'en', 'es'].map((c) => (
-                <button key={c} type="button" onClick={() => setLang(c)} className={'px-3 py-1.5 rounded-full uppercase cursor-pointer transition-all ' + (lang === c ? 'bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] text-slate-950 shadow-[0_0_15px_rgba(0,245,212,0.5)]' : 'text-slate-400 hover:text-white')}>{c}</button>
+                <button key={c} type="button" onClick={() => setLang(c)} className={'px-2 sm:px-3 py-1 sm:py-1.5 rounded-full uppercase cursor-pointer transition-all ' + (lang === c ? 'bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] text-slate-950 shadow-[0_0_15px_rgba(0,245,212,0.5)]' : 'text-slate-400 hover:text-white')}>{c}</button>
               ))}
             </div>
             <a href={'tel:' + PHONE_E164} className="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#8B5CF6]/60 bg-[#8B5CF6]/15 hover:bg-[#8B5CF6]/30 text-xs font-extrabold text-white transition-all">
               <PhoneCall className="w-4 h-4 text-[#00F5D4]" /><span>{t.call}</span>
             </a>
-            <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] text-slate-950 text-xs font-black shadow-[0_0_25px_rgba(0,245,212,0.5)] hover:scale-[1.03] transition-transform">
-              <MessageCircle className="w-4 h-4" /><span>WhatsApp</span>
+            <a href={waHref} className="inline-flex items-center gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] text-slate-950 text-xs font-black shadow-[0_0_25px_rgba(0,245,212,0.5)] hover:scale-[1.03] transition-transform">
+              <MessageCircle className="w-4 h-4" /><span className="hidden sm:inline">WhatsApp</span>
             </a>
           </div>
         </div>
@@ -104,7 +107,7 @@ export default function App() {
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">{t.sub}</p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] text-slate-950 font-black text-sm shadow-[0_0_30px_rgba(0,245,212,0.4)]">
+              <a href={waHref} className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] text-slate-950 font-black text-sm shadow-[0_0_30px_rgba(0,245,212,0.4)]">
                 <MessageCircle className="w-4 h-4" /><span>{t.wa}</span><ArrowUpRight className="w-4 h-4" />
               </a>
               <a href={'tel:' + PHONE_E164} className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl border border-[#8B5CF6]/50 bg-[#0C1224]/90 text-white font-extrabold text-sm">
@@ -188,7 +191,7 @@ export default function App() {
             <h2 className="text-2xl sm:text-4xl font-black text-white">{t.contactTitle}</h2>
             <p className="text-sm text-slate-300">{t.contactSub}</p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#00F5D4] text-slate-950 font-black text-xs"><MessageCircle className="w-4 h-4" /><span>{t.wa}</span></a>
+              <a href={waHref} className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#00F5D4] text-slate-950 font-black text-xs"><MessageCircle className="w-4 h-4" /><span>{t.wa}</span></a>
               <a href={'tel:' + PHONE_E164} className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl border border-white/20 bg-white/5 text-white font-extrabold text-xs"><PhoneCall className="w-4 h-4 text-[#00BBF9]" /><span>{PHONE_DISPLAY}</span></a>
             </div>
             <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-400">
