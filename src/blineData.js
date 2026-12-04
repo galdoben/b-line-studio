@@ -7,7 +7,7 @@ export const COPY = {
   it: {
     badge: '«Superare il concetto stesso di superamento.»',
     t1: 'Linee nette.', t2: 'Flussi connessi.', t3: 'Impatto reale.',
-    sub: 'Progetto siti web, e-commerce e gestionali su misura da zero. Niente modelli preconfezionati: solo prodotti veloci, riconoscibili e costruiti attorno al tuo lavoro.',
+    sub: 'Progetto siti web, e-commerce e gestionali su misura, da zero.\nNiente modelli preconfezionati: solo prodotti veloci, riconoscibili e costruiti attorno al tuo lavoro.',
     wa: 'Scrivimi su WhatsApp', call: 'Chiama Ora',
     prefill: 'Ciao Benedetta! Ho visitato B Line e vorrei parlare di un progetto.',
     flowTitle: 'Come lavoro sul tuo progetto',

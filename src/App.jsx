@@ -175,7 +175,7 @@ export default function App() {
               <span className="block bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] bg-clip-text text-transparent">{t.t2}</span>
               <span className="block text-white">{t.t3}</span>
             </h1>
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">{t.sub}</p>
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl whitespace-pre-line">{t.sub}</p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a href={waHref} className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] text-slate-950 font-black text-sm shadow-[0_0_30px_rgba(0,245,212,0.4)]">
                 <MessageCircle className="w-4 h-4" /><span>{t.wa}</span><ArrowUpRight className="w-4 h-4" />
