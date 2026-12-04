@@ -5,7 +5,7 @@ export const EMAIL_ADDR = 'galdobenedetta@gmail.com';
 
 export const COPY = {
   it: {
-    badge: 'WEB DESIGN, PIATTAFORME & AUTOMAZIONI',
+    badge: '«Superare il concetto stesso di superamento.»',
     t1: 'Linee nette.', t2: 'Flussi connessi.', t3: 'Impatto reale.',
     sub: 'Progetto siti web, e-commerce e gestionali su misura da zero. Niente modelli preconfezionati: solo prodotti veloci, riconoscibili e costruiti attorno al tuo lavoro.',
     wa: 'Scrivimi su WhatsApp', call: 'Chiama Ora',
