@@ -1,6 +1,6 @@
-export const PHONE_E164 = '+393925705204';
-export const PHONE_DISPLAY = '+39 392 570 5204';
-export const WA_NUMBER = '393925705204';
+export const PHONE_E164 = '+393520447043';
+export const PHONE_DISPLAY = '+39 352 044 7043';
+export const WA_NUMBER = '393520447043';
 export const EMAIL_ADDR = 'galdobenedetta@gmail.com';
 
 export const COPY = {

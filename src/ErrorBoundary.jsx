@@ -18,7 +18,7 @@ export default class ErrorBoundary extends React.Component {
             <p className="text-sm text-slate-300">Si è verificato un temporaneo problema di visualizzazione. Ricarica la pagina o contattami direttamente.</p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <button type="button" onClick={() => window.location.reload()} className="px-5 py-2.5 rounded-xl bg-[#00F5D4] text-slate-950 font-black text-xs cursor-pointer">Ricarica Pagina</button>
-              <a href="tel:+393925705204" className="px-5 py-2.5 rounded-xl border border-white/20 text-white font-bold text-xs">Chiama 392 570 5204</a>
+              <a href="tel:+393520447043" className="px-5 py-2.5 rounded-xl border border-white/20 text-white font-bold text-xs">Chiama 352 044 7043</a>
             </div>
           </div>
         </div>

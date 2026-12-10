@@ -75,7 +75,7 @@ export default function App() {
   const activeNode = t.nodes[nodeIdx] || t.nodes[0];
   const makeWa = (text) => {
     const sl = String.fromCharCode(47);
-    const num = '393925705204';
+    const num = '393520447043';
     return `https:${sl}${sl}wa.me${sl}${num}?text=${encodeURIComponent(text)}`;
   };
   const waHref = makeWa(t.prefill);
