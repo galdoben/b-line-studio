@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Lock, Car, ShieldCheck, Coffee, Home, Backpack } from 'lucide-react';
+import { ArrowUpRight, Lock, Car, ShieldCheck, Coffee, Home, Sparkles } from 'lucide-react';
 import { CoffeeMiniSite, StayMiniSite, Pack3DMiniSite } from './MiniSiteCards';
+
+function chr_slash() { return String.fromCharCode(47); }
 
 export default function PortfolioShowcase({ lang = 'it' }) {
   const [filter, setFilter] = useState('all');
-  const metaLiveUrl = ['https://', 'metadrivepescara', '.com'].join('');
+  const sl = chr_slash();
+  const metaLiveUrl = `https:${sl}${sl}metadrivepescara.com`;
   const showLive = filter === 'all' || filter === 'live';
   const showInteractive = filter === 'all' || filter === 'interactive';
 
@@ -38,7 +41,7 @@ export default function PortfolioShowcase({ lang = 'it' }) {
                 </div>
                 <div>
                   <h3 className="text-xl font-black text-white">MetaDrive • Portale Noleggio &amp; Mobilità</h3>
-                  <p className="text-sm text-slate-300 leading-relaxed mt-1">Piattaforma multilingua con configuratore preventivo, hub territoriali interattivi Pescara–Spoltore e collegamento diretto WhatsApp &amp; database.</p>
+                  <p className="text-sm text-slate-300 leading-relaxed mt-1">Piattaforma multilingua con showroom 3D interattivo, configuratore preventivo, hub Pescara–Spoltore e collegamento diretto WhatsApp &amp; database.</p>
                 </div>
                 <div className="rounded-2xl bg-[#0D152B] border border-white/10 overflow-hidden">
                   <div className="px-3.5 py-2 bg-white/[0.03] border-b border-white/10 flex items-center justify-between">
@@ -46,7 +49,7 @@ export default function PortfolioShowcase({ lang = 'it' }) {
                     <span className="text-[10px] font-bold text-sky-300">metadrivepescara.com</span>
                     <span className="text-[9px] font-black text-emerald-300">HTTPS</span>
                   </div>
-                  <div className="p-3.5 flex items-center justify-between text-xs"><span className="text-slate-300 font-semibold">5 Lingue • 8 Categorie • 4 Hub GPS</span><span className="text-[#00F5D4] font-black">Produzione</span></div>
+                  <div className="p-3.5 flex items-center justify-between text-xs"><span className="text-slate-300 font-semibold">Showroom 3D • 5 Lingue • 4 Hub GPS</span><span className="text-[#00F5D4] font-black">Produzione</span></div>
                 </div>
               </div>
               <a href={metaLiveUrl} target="_blank" rel="noopener noreferrer" className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] hover:opacity-95 text-slate-950 font-black text-xs sm:text-sm shadow-[0_0_25px_rgba(0,245,212,0.3)] transition-all"><span>Visita il Sito Live</span><ArrowUpRight className="w-4 h-4" /></a>
@@ -59,8 +62,8 @@ export default function PortfolioShowcase({ lang = 'it' }) {
                   <span className="inline-flex items-center gap-1.5 text-[10px] font-black tracking-widest px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300"><Lock className="w-3 h-3" /> ACCESSO RISERVATO</span>
                 </div>
                 <div>
-                  <h3 className="text-xl font-black text-white">MetaDrive OS • Gestionale Flotta &amp; Fatturazione</h3>
-                  <p className="text-sm text-slate-300 leading-relaxed mt-1">Software proprietario su misura: calendario flotta, contratti digitali con firma, scadenzario manutenzioni e generazione fatture XML SDI.</p>
+                  <h3 className="text-xl font-black text-white">LOOMA OS • Gestionale Flotta &amp; Fatturazione</h3>
+                  <p className="text-sm text-slate-300 leading-relaxed mt-1">Sistema operativo proprietario su misura: calendario flotta, contratti digitali con firma, scadenzario manutenzioni e generazione fatture XML SDI.</p>
                 </div>
                 <div className="rounded-2xl bg-[#0D152B] border border-white/10 p-3.5 space-y-2">
                   <div className="flex items-center justify-between text-[11px] text-slate-400"><span>Architettura Privata • IP Protetta</span><span className="text-amber-300 font-bold">RLS + Auth</span></div>
@@ -71,10 +74,11 @@ export default function PortfolioShowcase({ lang = 'it' }) {
                   </div>
                 </div>
               </div>
-              <div className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-white/[0.04] border border-white/15 text-slate-400 font-extrabold text-xs sm:text-sm select-none"><Lock className="w-4 h-4 text-amber-400" /><span>Sistema Interno Protetto • Accesso Riservato</span></div>
+              <div className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-white/[0.04] border border-white/15 text-slate-400 font-extrabold text-xs sm:text-sm select-none"><Lock className="w-4 h-4 text-amber-400" /><span>LOOMA OS • Sistema Interno Protetto</span></div>
             </div>
           </>
         )}
+
         {showInteractive && (
           <>
             <div className="led-card-glow rounded-3xl border border-white/15 hover:border-amber-400/60 bg-[#080D1B]/95 p-6 flex flex-col justify-between gap-4 transition-all">
@@ -83,7 +87,7 @@ export default function PortfolioShowcase({ lang = 'it' }) {
                   <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-300"><Coffee className="w-4 h-4" /> Interactive Catalog &amp; E-Commerce</span>
                   <span className="text-[10px] font-black tracking-widest px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200">MINI-SITO LIVE</span>
                 </div>
-                <h3 className="text-xl font-black text-white">Origin Beans • Atlante Mondiale del Caffè</h3>
+                <h3 className="text-xl font-black text-white">SorsoScelto • Atlante Mondiale del Caffè</h3>
                 <p className="text-sm text-slate-300 leading-relaxed">Catalogo sensoriale interattivo con chicchi dal mondo, profili aromatici animati, Like e Preferiti integrato per vendita online.</p>
                 <CoffeeMiniSite />
               </div>
@@ -92,26 +96,24 @@ export default function PortfolioShowcase({ lang = 'it' }) {
             <div className="led-card-glow rounded-3xl border border-white/15 hover:border-rose-400/60 bg-[#080D1B]/95 p-6 flex flex-col justify-between gap-4 transition-all">
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-rose-300"><Home className="w-4 h-4" /> Hospitality &amp; Short-Rent Companion</span>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-rose-300"><Home className="w-4 h-4" /> Hospitality &amp; Smart Stay</span>
                   <span className="text-[10px] font-black tracking-widest px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-200">MINI-SITO LIVE</span>
                 </div>
-                <h3 className="text-xl font-black text-white">StaySync • Portale Ospiti &amp; Affitti Brevi</h3>
-                <p className="text-sm text-slate-300 leading-relaxed">Web app companion pensata per affiancare Airbnb: self check-in guidato, Wi-Fi rapido, regole casa e upselling esperienze locali.</p>
+                <h3 className="text-xl font-black text-white">NidoFlow • Suite Ospitalità &amp; Self Check-in</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">Web app per B&amp;B, case vacanza e boutique stay con codici accesso smart, guida digitale 1-tap e concierge locale.</p>
                 <StayMiniSite />
               </div>
             </div>
 
-            <div className="md:col-span-2 led-card-glow rounded-3xl border border-white/15 hover:border-[#00BBF9]/60 bg-[#080D1B]/95 p-6 flex flex-col justify-between gap-4 transition-all">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div className="lg:col-span-5 space-y-3">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#00BBF9]"><Backpack className="w-4 h-4" /> Travel Tech &amp; 3D Spatial UI</span>
-                    <span className="text-[10px] font-black tracking-widest px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-200">CONCEPT 3D</span>
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-black text-white">Pack3D • Organizer Interattivo Valigia &amp; Zaino</h3>
-                  <p className="text-sm text-slate-300 leading-relaxed">Concept app di viaggio per visualizzare zaino o valigia, aprire le singole tasche direttamente sullo schema e mappare cosa c’è dentro e in quale ordine.</p>
+            <div className="md:col-span-2 led-card-glow rounded-3xl border border-white/15 hover:border-[#00F5D4]/60 bg-[#080D1B]/95 p-6 flex flex-col justify-between gap-4 transition-all">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#00F5D4]"><Sparkles className="w-4 h-4" /> 3D Visual Organizer • ADHD Friendly</span>
+                  <span className="text-[10px] font-black tracking-widest px-3 py-1 rounded-full bg-[#00F5D4]/15 border border-[#00F5D4]/30 text-[#00F5D4]">WEBGL 3D INTERATTIVO</span>
                 </div>
-                <div className="lg:col-span-7"><Pack3DMiniSite /></div>
+                <h3 className="text-xl font-black text-white">BrainPocket 3D • Zaino &amp; Kit Anti-Dimenticanza</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">Modello 3D ruotabile a 360° pensato per menti veloci e ADHD: tocca una tasca per illuminare dove hai messo chiavi, AirPods, caricatore e documenti prima di uscire.</p>
+                <Pack3DMiniSite />
               </div>
             </div>
           </>
