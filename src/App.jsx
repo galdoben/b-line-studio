@@ -96,69 +96,72 @@ export default function App() {
     <div ref={pageRef} onMouseMove={(e) => setSpot({ x: e.clientX, y: e.clientY })} className="min-h-screen bg-[#05070D] text-slate-100 bg-cyber-grid relative overflow-x-clip">
       <div style={{ background: `radial-gradient(520px circle at ${spot.x}px ${spot.y}px, rgba(0,245,212,0.12), rgba(139,92,246,0.06) 45%, transparent 75%)` }} className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300" />
 
-      <header className="sticky top-0 z-40 backdrop-blur-2xl bg-[#05070D]/75 border-b border-white/10 shadow-[0_12px_45px_rgba(0,0,0,0.75)]">
-        <div className="max-w-6xl mx-auto px-3.5 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-2 sm:gap-4">
-          <a href="#" className="group inline-flex items-center gap-3 sm:gap-4 select-none min-w-0">
+      <header className="sticky top-0 z-40 backdrop-blur-2xl bg-[#05070D]/80 border-b border-white/10 shadow-[0_12px_45px_rgba(0,0,0,0.75)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between gap-6">
+          <a href="#" className="group inline-flex items-center gap-3.5 sm:gap-4 select-none min-w-0">
             <div className="relative flex items-center justify-center">
               <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-[#00F5D4]/30 via-[#00BBF9]/25 to-[#8B5CF6]/35 blur-xl opacity-85 group-hover:opacity-100 transition-opacity" />
-              <svg width="72" height="72" viewBox="6 8 68 64" className="w-11 h-11 sm:w-16 sm:h-16 shrink-0 relative led-glow-aqua transition-transform duration-500 group-hover:rotate-6" fill="none">
+              <svg width="74" height="74" viewBox="6 8 68 64" className="w-12 h-12 sm:w-[72px] sm:h-[72px] shrink-0 relative led-glow-aqua transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105" fill="none">
                 <defs>
                   <linearGradient id="spaceGrad" x1="8" y1="10" x2="72" y2="70" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stopColor="#00F5D4" />
-                    <stop offset="50%" stopColor="#00BBF9" />
+                    <stop offset="50%" stopColor="#38BDF8" />
                     <stop offset="100%" stopColor="#8B5CF6" />
                   </linearGradient>
                 </defs>
-                <ellipse cx="40" cy="40" rx="34" ry="15" transform="rotate(-24 40 40)" stroke="url(#spaceGrad)" strokeWidth="1.4" strokeOpacity="0.45" />
-                <ellipse cx="40" cy="40" rx="34" ry="15" transform="rotate(-24 40 40)" stroke="#00F5D4" strokeWidth="2" className="led-flow-line-fast" />
-                <path d="M24 16V64" stroke="url(#spaceGrad)" strokeWidth="3.2" strokeLinecap="round" />
-                <path d="M24 18H44C52.5 18 57 22 57 28C57 33 53.5 36.5 48 38C55 39.5 59 43.5 59 49.5C59 56.5 53.5 61 44 61H24" stroke="url(#spaceGrad)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M24 38.5H47" stroke="#00F5D4" strokeWidth="2.4" strokeLinecap="round" />
-                <circle cx="71" cy="26" r="3" fill="#00F5D4" />
-                <circle cx="9" cy="54" r="2.6" fill="#8B5CF6" />
+                <ellipse cx="40" cy="40" rx="34" ry="15" transform="rotate(-24 40 40)" stroke="url(#spaceGrad)" strokeWidth="1.6" strokeOpacity="0.55" />
+                <ellipse cx="40" cy="40" rx="34" ry="15" transform="rotate(-24 40 40)" stroke="#00F5D4" strokeWidth="2.4" className="led-flow-line-fast" />
+                <path d="M24 16V64" stroke="url(#spaceGrad)" strokeWidth="4.6" strokeLinecap="round" />
+                <path d="M24 16V64" stroke="#F8FAFC" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.85" />
+                <path d="M24 18H44C52.5 18 57 22 57 28C57 33 53.5 36.5 48 38C55 39.5 59 43.5 59 49.5C59 56.5 53.5 61 44 61H24" stroke="url(#spaceGrad)" strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M24 18H44C52.5 18 57 22 57 28C57 33 53.5 36.5 48 38C55 39.5 59 43.5 59 49.5C59 56.5 53.5 61 44 61H24" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.85" />
+                <path d="M24 38.5H47" stroke="#00F5D4" strokeWidth="3" strokeLinecap="round" />
+                <circle cx="71" cy="26" r="3.2" fill="#00F5D4" />
+                <circle cx="9" cy="54" r="2.8" fill="#8B5CF6" />
               </svg>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-black tracking-[-0.03em] text-white flex items-center gap-1.5 leading-none">
+              <div className="text-2xl sm:text-[32px] font-black tracking-[-0.03em] text-white flex items-center gap-1.5 leading-none">
                 <span>B</span>
                 <span className="bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] bg-clip-text text-transparent">LINE</span>
               </div>
-              <div className="text-[9px] sm:text-[11px] font-extrabold tracking-[0.16em] text-[#00F5D4] uppercase mt-1 whitespace-nowrap">Benedetta Galdo</div>
+              <div className="text-[9px] sm:text-[11px] font-extrabold tracking-[0.14em] sm:tracking-[0.18em] text-[#00F5D4] uppercase mt-1.5 whitespace-nowrap">
+                Benedetta Galdo<span className="hidden sm:block text-[9px] tracking-[0.22em] text-slate-400 mt-0.5">Full Stack Studio</span>
+              </div>
             </div>
           </a>
 
-          <nav className="hidden md:flex items-center gap-1.5">
-            {navItems.map(({ id, href, label, Icon }) => (
+          <nav className="hidden md:flex items-center gap-2">
+            {navItems.map(({ id, href, label }) => (
               <a
                 key={id}
                 href={href}
-                className={`relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-extrabold transition-all duration-200 hover:-translate-y-0.5 after:content-[''] after:absolute after:left-3.5 after:right-3.5 after:bottom-1 after:h-[2px] after:rounded-full after:bg-gradient-to-r after:from-[#00F5D4] after:to-[#8B5CF6] after:transition-transform after:duration-300 ${
+                className={`relative px-4 py-2 rounded-full text-xs sm:text-[13px] font-extrabold tracking-wide transition-all duration-200 hover:-translate-y-0.5 after:content-[''] after:absolute after:left-4 after:right-4 after:bottom-1 after:h-[2px] after:rounded-full after:bg-gradient-to-r after:from-[#00F5D4] after:to-[#8B5CF6] after:transition-transform after:duration-300 ${
                   activeSec === id
-                    ? 'text-white bg-white/10 after:scale-x-100'
-                    : 'text-slate-300 hover:text-white hover:bg-white/[0.07] after:scale-x-0 hover:after:scale-x-100 after:origin-left'
+                    ? 'text-white bg-white/[0.08] after:scale-x-100'
+                    : 'text-slate-300 hover:text-white hover:bg-white/[0.06] after:scale-x-0 hover:after:scale-x-100 after:origin-left'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5 text-[#00F5D4]" />
-                <span>{label}</span>
+                {label}
               </a>
             ))}
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <div className="flex items-center bg-white/5 hover:bg-white/10 border border-white/15 rounded-full p-1 text-xs font-black transition-all">
+            <div className="flex items-center bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 rounded-full p-1 text-xs font-black transition-all">
               {['it', 'en', 'es'].map((c) => (
                 <button key={c} type="button" onClick={() => setLang(c)} className={'px-2.5 py-1 rounded-full uppercase cursor-pointer transition-all ' + (lang === c ? 'bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] text-slate-950 shadow-[0_0_15px_rgba(0,245,212,0.5)]' : 'text-slate-400 hover:text-white')}>{c}</button>
               ))}
             </div>
-            <a href={'tel:' + PHONE_E164} className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#8B5CF6]/60 bg-[#8B5CF6]/15 hover:bg-[#8B5CF6]/30 hover:-translate-y-0.5 text-xs font-extrabold text-white transition-all">
-              <PhoneCall className="w-4 h-4 text-[#00F5D4]" /><span>{PHONE_DISPLAY}</span>
+            <a href={'tel:' + PHONE_E164} className="hidden lg:inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/10 hover:border-[#00F5D4]/50 hover:-translate-y-0.5 active:scale-95 text-xs font-bold text-slate-200 hover:text-white transition-all">
+              <PhoneCall className="w-3.5 h-3.5 text-[#00F5D4]" /><span>{PHONE_DISPLAY}</span>
             </a>
-            <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] text-slate-950 text-xs font-black shadow-[0_0_25px_rgba(0,245,212,0.45)] hover:scale-[1.03] transition-transform">
+            <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-gradient-to-r from-[#00F5D4] to-[#00BBF9] text-slate-950 text-xs font-black shadow-[0_0_25px_rgba(0,245,212,0.45)] hover:scale-[1.03] active:scale-95 transition-all">
               <MessageCircle className="w-4 h-4" /><span>WhatsApp</span>
             </a>
           </div>
         </div>
-        <div className="h-[2px] w-full bg-white/5"><div style={{ width: `${scrollPct}%` }} className="h-full bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] transition-all duration-150" /></div>
+        <div className="h-[3px] w-full bg-white/10 overflow-hidden"><div style={{ width: `${scrollPct}%` }} className="h-full bg-gradient-to-r from-[#00F5D4] via-[#00BBF9] to-[#8B5CF6] shadow-[0_0_12px_#00F5D4] transition-all duration-150" /></div>
       </header>
 
       <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-24">
